@@ -1,8 +1,10 @@
 <html>
 <head>
+    <meta charset="utf-8">
+    <title>Tristan St-Cyr | Resume</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.2.1/mustache.js"></script>
     <script src="data.js"></script>
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic|Roboto:300" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic|Roboto:300,400,700" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
     <script type="text/javascript">
         window.onload = function() {
@@ -17,66 +19,68 @@
     <div id="outer">
         <header>
             <div id="header-top">
-              <h1>{ {{subject.full-name}} }<span id="profession">.SOFTWARE ENGINEER</span></h1>
+              <h1>{ {{subject.full-name}} }</h1>
+              <p id="profession">.{{subject.title}}</p>
             </div>
             <p id="contact-information">
-              <span class="contact-information-item"><span class="icon">&#128279;</span> <a href="{{subject.url}}">{{subject.url}}</a></span>
+              <span class="contact-information-item"><span class="icon">&#127758;</span> {{subject.location}}</span>
               <span class="contact-information-item"><span class="icon">&#128231;</span> <a href="mailto:{{subject.email}}">{{subject.email}}</a></span>
               <span class="contact-information-item"><span class="icon link-icon">&#128241;</span> {{subject.phone}}</span>
-              <span class="contact-information-item"><span class="icon">&#127758;</span> {{subject.location}}</span>
+              {{#subject.links}}
+              <span class="contact-information-item"><span class="icon">&#128279;</span> <a href="{{url}}">{{label}}</a></span>
+              {{/subject.links}}
             </p>
         </header>
-        <section id="about" class="category">
-          <h1>{ About }</h1>
-            <p id="description">{{subject.description}}</p>
-            <p id="skill-highlight">Skill highlights: {{subject.skill-highlights}}</p>
+        <section id="summary" class="category">
+          <h1>{ Summary }</h1>
+          <p id="description">{{subject.summary}}</p>
+        </section>
+        <section id="skills" class="category">
+          <h1>{ Skills }</h1>
+          <ul class="skills">
+            {{#skills}}
+            <li><strong>{{category}}:</strong> {{items}}</li>
+            {{/skills}}
+          </ul>
         </section>
         <section id="industry-experience" class="category">
-            <h1>{ Industry Experience }</h1>
-             {{#industry-experience}}
+            <h1>{ Experience }</h1>
+            {{#industry-experience}}
             <section class="item">
-                    <h1 class="role"># {{role}} | {{institution}}</h1>
-                    <p class="details">{{start-date}} - {{end-date}} | {{location}}</p>
-                    <!-- <p class="description">{{description}}</p> -->
-                    <p class="technologies"><span class="icon"></span>Tech: {{technologies}}</p>
-                <ul class="achievements" style="">
+                <h1 class="role"># {{role}} | {{institution}}</h1>
+                <p class="details">{{start-date}} – {{end-date}} | {{location}}</p>
+                <p class="description">{{description}}</p>
+                <ul class="achievements">
                     {{#achievements}}
-                    <li>{{.}}</li>
+                    <li><strong>{{label}}:</strong> {{text}}</li>
                     {{/achievements}}
                 </ul>
+                <p class="technologies">Technologies: {{technologies}}</p>
             </section>
             {{/industry-experience}}
         </section>
-        <!--
-        <section id="internships" class="category">
-            <h1>{ Internships }</h1>
-            {{#internships}}
-            <section class="item">
-                <h1 class="role">{{role}} | {{institution}}</h1>
-                <p class="details">{{start-date}} - {{end-date}} | {{location}}</p>
-                <p class="description">{{description}}</p>
-            </section>
-            {{/internships}}
-        </section>
-        -->
         <section id="education" class="category">
             <h1>{ Education }</h1>
             {{#education}}
-            <section class="item"> 
+            <section class="item">
                 <h1 class="formation"># {{formation}} | {{institution}}</h1>
-                <p class="details">{{start-date}} - {{end-date}} | {{location}}</p>
-                <p class="note">{{note}}<p>
+                <p class="details">{{start-date}} – {{end-date}} | {{location}}</p>
+                <p class="note">{{note}}</p>
             </section>
             {{/education}}
         </section>
-        <section id="other" class="category">
-            <h1>{ Other }</h1>
+        <section id="patents" class="category">
+            <h1>{ Patents }</h1>
             <ul>
-              {{#other}}
-              <li>{{{.}}}</li>
-              {{/other}}
+              {{#patents}}
+              <li><a href="{{url}}">{{title}}</a>, {{details}}</li>
+              {{/patents}}
             </ul>
-       </section>
+        </section>
+        <section id="languages" class="category">
+            <h1>{ Languages }</h1>
+            <p>{{languages}}</p>
+        </section>
     </div>
 </body>
 </html>
