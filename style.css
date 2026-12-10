@@ -227,6 +227,7 @@ strong {
 
   .item {
     margin-top: 8px;
+    break-inside: avoid;
   }
 
   li {
