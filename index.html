@@ -1,11 +1,14 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tristan St-Cyr | Resume</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.2.1/mustache.js"></script>
-    <script src="data.js?v=2026-12-09b"></script>
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic|Roboto:300,400,700" rel="stylesheet">
-    <link href="style.css?v=2026-12-09b" rel="stylesheet">
+    <script src="data.js?v=2026-12-11"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="style.css?v=2026-12-11" rel="stylesheet">
     <script type="text/javascript">
         window.onload = function() {
             var body = document.body;
@@ -18,67 +21,75 @@
 <body>
     <div id="outer">
         <header>
-            <div id="header-top">
-              <h1>{ {{subject.full-name}} }</h1>
-              <p id="profession">.{{subject.title}}</p>
-            </div>
+            <h1 id="name">{{subject.full-name}}</h1>
+            <p id="profession">{{subject.title}}</p>
             <p id="contact-information">
-              <span class="contact-information-item"><span class="icon">&#127758;</span> {{subject.location}}</span>
-              <span class="contact-information-item"><span class="icon">&#128231;</span> <a href="mailto:{{subject.email}}">{{subject.email}}</a></span>
-              <span class="contact-information-item"><span class="icon link-icon">&#128241;</span> {{subject.phone}}</span>
+              <span class="contact-item">{{subject.location}}</span>
+              <span class="contact-item"><a href="mailto:{{subject.email}}">{{subject.email}}</a></span>
+              <span class="contact-item">{{subject.phone}}</span>
               {{#subject.links}}
-              <span class="contact-information-item"><span class="icon">&#128279;</span> <a href="{{url}}">{{label}}</a></span>
+              <span class="contact-item"><a href="{{url}}">{{label}}</a></span>
               {{/subject.links}}
             </p>
         </header>
         <section id="summary" class="category">
-          <h1>{ Summary }</h1>
-          <p id="description">{{subject.summary}}</p>
+          <h2>Summary</h2>
+          <p>{{subject.summary}}</p>
         </section>
         <section id="skills" class="category">
-          <h1>{ Skills }</h1>
-          <ul class="skills">
+          <h2>Skills</h2>
+          <dl class="skills">
             {{#skills}}
-            <li><strong>{{category}}:</strong> {{items}}</li>
+            <dt>{{category}}</dt>
+            <dd>{{items}}</dd>
             {{/skills}}
-          </ul>
+          </dl>
         </section>
         <section id="industry-experience" class="category">
-            <h1>{ Experience }</h1>
+            <h2>Experience</h2>
             {{#industry-experience}}
             <section class="item">
-                <h1 class="role"># {{role}} | {{institution}}</h1>
-                <p class="details">{{start-date}} – {{end-date}} | {{location}}</p>
+                <div class="item-heading">
+                    <h3 class="institution">{{institution}}</h3>
+                    <span class="dates">{{start-date}} – {{end-date}}</span>
+                </div>
+                <div class="item-subheading">
+                    <span class="role">{{role}}</span>
+                    <span class="location">{{location}}</span>
+                </div>
                 <p class="description">{{description}}</p>
                 <ul class="achievements">
                     {{#achievements}}
                     <li><strong>{{label}}:</strong> {{text}}</li>
                     {{/achievements}}
                 </ul>
-                <p class="technologies">Technologies: {{technologies}}</p>
+                <p class="technologies"><span class="technologies-label">Technologies:</span> {{technologies}}</p>
             </section>
             {{/industry-experience}}
         </section>
         <section id="education" class="category">
-            <h1>{ Education }</h1>
+            <h2>Education</h2>
             {{#education}}
             <section class="item">
-                <h1 class="formation"># {{formation}} | {{institution}}</h1>
-                <p class="details">{{start-date}} – {{end-date}} | {{location}}</p>
-                <p class="note">{{note}}</p>
+                <div class="item-heading">
+                    <h3 class="institution">{{institution}}</h3>
+                    <span class="dates">{{start-date}} – {{end-date}}</span>
+                </div>
+                <div class="item-subheading">
+                    <span class="role">{{formation}}, {{note}}</span>
+                    <span class="location">{{location}}</span>
+                </div>
             </section>
             {{/education}}
         </section>
         <section id="patents" class="category">
-            <h1>{ Patents }</h1>
-            <ul>
-              {{#patents}}
-              <li><a href="{{url}}">{{title}}</a>, {{details}}</li>
-              {{/patents}}
-            </ul>
+            <h2>Patents</h2>
+            {{#patents}}
+            <p><a href="{{url}}">{{title}}</a>, {{details}}</p>
+            {{/patents}}
         </section>
         <section id="languages" class="category">
-            <h1>{ Languages }</h1>
+            <h2>Languages</h2>
             <p>{{languages}}</p>
         </section>
     </div>

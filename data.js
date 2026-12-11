@@ -71,7 +71,7 @@ var data = {
         "institution": "Concordia University",
         "location": "Montreal, QC",
         "formation": "Bachelor of Engineering, Software Engineering",
-        "note": "With distinction",
+        "note": "with distinction",
         "start-date": "2007",
         "end-date": "2011"
     }],
